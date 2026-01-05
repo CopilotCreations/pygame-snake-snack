@@ -59,7 +59,15 @@ class Food:
         return self.position == head_position
     
     def __eq__(self, other: object) -> bool:
-        """Check equality based on position."""
+        """Check equality based on position.
+        
+        Args:
+            other: Object to compare against. Can be another Food instance
+                or a tuple representing a position.
+                
+        Returns:
+            True if positions are equal, False otherwise.
+        """
         if isinstance(other, Food):
             return self.position == other.position
         if isinstance(other, tuple):

@@ -44,7 +44,11 @@ class Game:
             self._init_pygame()
     
     def _init_pygame(self) -> None:
-        """Initialize pygame and create the window."""
+        """Initialize pygame and create the window.
+        
+        Raises:
+            RuntimeError: If pygame is not available.
+        """
         if not PYGAME_AVAILABLE:
             raise RuntimeError("pygame is required to run the game")
         
@@ -58,7 +62,11 @@ class Game:
         self.renderer = Renderer(self.screen)
     
     def reset(self) -> None:
-        """Reset the game to initial state."""
+        """Reset the game to initial state.
+        
+        Creates a new snake and food, resets the score to zero, and sets
+        the game state to running.
+        """
         self.snake = Snake()
         self.food = Food(GRID_WIDTH, GRID_HEIGHT)
         self.food.spawn(set(self.snake.body))
@@ -114,7 +122,11 @@ class Game:
             self.snake.set_direction(direction_map[key])
     
     def update(self) -> None:
-        """Update the game state for one frame."""
+        """Update the game state for one frame.
+        
+        Moves the snake, checks for food collision, handles growth and
+        scoring, and checks for game over conditions (wall or self collision).
+        """
         if self.state != STATE_RUNNING or self.snake is None or self.food is None:
             return
         
@@ -132,7 +144,11 @@ class Game:
             self.state = STATE_GAME_OVER
     
     def render(self) -> None:
-        """Render the current game state."""
+        """Render the current game state.
+        
+        Draws the snake, food, score, and game over screen if applicable.
+        Does nothing in headless mode.
+        """
         if self.headless or self.renderer is None:
             return
         
@@ -176,7 +192,10 @@ class Game:
         return self.score
     
     def quit(self) -> None:
-        """Clean up and quit the game."""
+        """Clean up and quit the game.
+        
+        Stops the game loop and calls pygame.quit() if not in headless mode.
+        """
         self.running = False
         if not self.headless and PYGAME_AVAILABLE:
             pygame.quit()

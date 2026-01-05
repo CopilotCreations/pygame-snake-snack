@@ -36,13 +36,22 @@ class Renderer:
         self._init_fonts()
     
     def _init_fonts(self) -> None:
-        """Initialize fonts for text rendering."""
+        """Initialize fonts for text rendering.
+        
+        Sets up the standard and large fonts used for displaying
+        score and game over text. Fonts are only initialized if
+        pygame's font module is already initialized.
+        """
         if pygame.font.get_init():
             self.font = pygame.font.Font(None, 36)
             self.large_font = pygame.font.Font(None, 72)
     
     def clear(self) -> None:
-        """Clear the screen with background color."""
+        """Clear the screen with background color.
+        
+        Fills the entire surface with the background color defined
+        in constants, effectively erasing all previously drawn content.
+        """
         self.surface.fill(COLOR_BACKGROUND)
     
     def draw_snake(self, snake: "Snake") -> None:
